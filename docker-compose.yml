@@ -1,0 +1,41 @@
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  authentication:
+    build:
+      context: .
+      dockerfile: Dockerfile.authentication
+    restart: unless-stopped
+    env_file:
+      - apps/authentication/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/authdb
+      AUTH_TCP_HOST: 0.0.0.0
+      AUTH_TCP_PORT: 4000
+    depends_on:
+      - mongo
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    restart: unless-stopped
+    env_file:
+      - apps/gateway/.env
+    environment:
+      AUTH_TCP_HOST: authentication
+      AUTH_TCP_PORT: 4000
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - authentication
+
+volumes:
+  mongo_data:
