@@ -1,6 +1,4 @@
-# Aladia Backend Challenge – NestJS Monorepo
-
-This repository contains the solution for the **Aladia Backend Technical Challenge**.
+# NestJS Authentication Microservice Architecture
 
 The project is implemented as a **NestJS monorepo** with a **Gateway API** and an **Authentication microservice**, communicating internally via **TCP using NestJS Microservices**. It focuses on clarity, modularity, and maintainability while following the requested Controller → Service → Repository pattern.
 
@@ -180,16 +178,6 @@ The Gateway health endpoint also verifies TCP connectivity to the authentication
 * Clear separation between HTTP and business logic
 * Shared `common` package for contracts
 * Docker-first setup for easy local evaluation
-
-## Video Walkthrough
-
-A recorded walkthrough accompanies this submission and covers:
-
-* Project structure
-* Architectural decisions
-* Core code walkthrough
-* API demo via Swagger/Postman
-* Docker setup
 
 ## 👤 Author
 
